@@ -1,0 +1,41 @@
+{
+  "name": "@enter-l2/contracts",
+  "version": "1.0.0",
+  "description": "Enter L2 Smart Contracts - ZK Rollup Stablecoin Payment Network",
+  "main": "index.js",
+  "scripts": {
+    "build": "hardhat compile",
+    "test": "hardhat test",
+    "deploy": "hardhat run scripts/deploy.js",
+    "verify": "hardhat verify",
+    "coverage": "hardhat coverage",
+    "lint": "solhint 'contracts/**/*.sol'",
+    "format": "prettier --write 'contracts/**/*.sol'",
+    "clean": "hardhat clean"
+  },
+  "keywords": [
+    "ethereum",
+    "layer2",
+    "zk-rollup",
+    "stablecoin",
+    "payments",
+    "usdc",
+    "usdt"
+  ],
+  "author": "Enter L2 Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "@openzeppelin/contracts": "^5.0.0",
+    "@openzeppelin/contracts-upgradeable": "^5.0.0",
+    "hardhat": "^2.19.0",
+    "hardhat-gas-reporter": "^1.0.9",
+    "solidity-coverage": "^0.8.5",
+    "solhint": "^4.0.0",
+    "prettier": "^3.0.0",
+    "prettier-plugin-solidity": "^1.2.0"
+  },
+  "dependencies": {
+    "dotenv": "^16.3.1"
+  }
+}
