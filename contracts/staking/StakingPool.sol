@@ -2,7 +2,7 @@
 pragma solidity ^0.8.24;
 
 import "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
-import "@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol";
+import "@openzeppelin/contracts-upgradeable/utils/ReentrancyGuardUpgradeable.sol";
 import "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
 import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
@@ -64,7 +64,7 @@ contract StakingPool is Initializable, OwnableUpgradeable, ReentrancyGuardUpgrad
         address _rewardToken,
         uint256 _rewardPerBlock
     ) public initializer {
-        __Ownable_init();
+        __Ownable_init(_msgSender());
         __ReentrancyGuard_init();
         
         stakingToken = IERC20(_stakingToken);

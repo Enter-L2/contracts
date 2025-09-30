@@ -2,7 +2,7 @@
 pragma solidity ^0.8.24;
 
 import "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
-import "@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol";
+import "@openzeppelin/contracts-upgradeable/utils/ReentrancyGuardUpgradeable.sol";
 import "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
 import "./IVerifier.sol";
 
@@ -38,7 +38,7 @@ contract StateManager is Initializable, OwnableUpgradeable, ReentrancyGuardUpgra
     error NotFinalized();
     
     function initialize(address _verifier, bytes32 _genesisStateRoot) public initializer {
-        __Ownable_init();
+        __Ownable_init(_msgSender());
         __ReentrancyGuard_init();
         
         verifier = IVerifier(_verifier);

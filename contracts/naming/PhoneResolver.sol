@@ -3,7 +3,7 @@ pragma solidity ^0.8.24;
 
 import "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
 import "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
-import "@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol";
+import "@openzeppelin/contracts-upgradeable/utils/ReentrancyGuardUpgradeable.sol";
 
 /**
  * @title PhoneResolver
@@ -61,7 +61,7 @@ contract PhoneResolver is Initializable, OwnableUpgradeable, ReentrancyGuardUpgr
         uint256 _verificationFee,
         uint256 _verificationExpiry
     ) public initializer {
-        __Ownable_init();
+        __Ownable_init(_msgSender());
         __ReentrancyGuard_init();
         
         verificationFee = _verificationFee;

@@ -44,7 +44,7 @@ contract WalletFactory is Initializable, OwnableUpgradeable {
         address _consumerImplementation,
         address _merchantImplementation
     ) public initializer {
-        __Ownable_init();
+        __Ownable_init(_msgSender());
         
         consumerWalletImplementation = _consumerImplementation;
         merchantWalletImplementation = _merchantImplementation;

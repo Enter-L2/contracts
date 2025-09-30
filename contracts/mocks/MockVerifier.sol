@@ -12,11 +12,6 @@ contract MockVerifier is IVerifier {
     
     mapping(bytes32 => bool) public validProofs;
     
-    event ProofVerified(
-        bytes32 indexed proofHash,
-        bool result
-    );
-    
     /**
      * @dev Set verification result for testing
      * @param result The result to return for verifications
@@ -47,7 +42,7 @@ contract MockVerifier is IVerifier {
         bytes32 newStateRoot,
         bytes32 oldStateRoot,
         bytes32 batchHash
-    ) external override returns (bool) {
+    ) external view override returns (bool) {
         bytes32 proofHash = keccak256(
             abi.encodePacked(
                 proof.proof,
@@ -58,11 +53,7 @@ contract MockVerifier is IVerifier {
             )
         );
         
-        bool result = validProofs[proofHash] || verificationResult;
-        
-        emit ProofVerified(proofHash, result);
-        
-        return result;
+        return validProofs[proofHash] || verificationResult;
     }
     
     /**
@@ -78,7 +69,7 @@ contract MockVerifier is IVerifier {
         uint256 amount,
         address recipient,
         address token
-    ) external override returns (bool) {
+    ) external view override returns (bool) {
         bytes32 proofHash = keccak256(
             abi.encodePacked(
                 proof.proof,
@@ -89,10 +80,6 @@ contract MockVerifier is IVerifier {
             )
         );
         
-        bool result = validProofs[proofHash] || verificationResult;
-        
-        emit ProofVerified(proofHash, result);
-        
-        return result;
+        return validProofs[proofHash] || verificationResult;
     }
 }

@@ -2,8 +2,9 @@
 pragma solidity ^0.8.24;
 
 import "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
-import "@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol";
+import "@openzeppelin/contracts-upgradeable/utils/ReentrancyGuardUpgradeable.sol";
 import "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
+import "@openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol";
 import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import "./IWallet.sol";
 
@@ -12,7 +13,7 @@ import "./IWallet.sol";
  * @dev Smart wallet for merchants - can send/receive payments with whitelist controls
  */
 contract MerchantWallet is IWallet, Initializable, ReentrancyGuardUpgradeable {
-    using ECDSA for bytes32;
+    using MessageHashUtils for bytes32;
     
     address public owner;
     uint256 private nonce;
@@ -91,7 +92,7 @@ contract MerchantWallet is IWallet, Initializable, ReentrancyGuardUpgradeable {
             )
         );
         
-        address signer = txnHash.toEthSignedMessageHash().recover(signature);
+        address signer = ECDSA.recover(txnHash.toEthSignedMessageHash(), signature);
         if (signer != owner && !authorizedOperators[signer]) {
             revert InvalidSignature();
         }

@@ -15,7 +15,7 @@ contract MockERC20 is ERC20, Ownable {
         string memory name,
         string memory symbol,
         uint8 decimalsValue
-    ) ERC20(name, symbol) {
+    ) ERC20(name, symbol) Ownable(msg.sender) {
         _decimals = decimalsValue;
         
         // Mint initial supply to deployer

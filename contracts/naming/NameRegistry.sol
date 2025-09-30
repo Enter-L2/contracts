@@ -3,7 +3,7 @@ pragma solidity ^0.8.24;
 
 import "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
 import "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
-import "@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol";
+import "@openzeppelin/contracts-upgradeable/utils/ReentrancyGuardUpgradeable.sol";
 
 /**
  * @title NameRegistry
@@ -46,7 +46,7 @@ contract NameRegistry is Initializable, OwnableUpgradeable, ReentrancyGuardUpgra
         string indexed name,
         bytes32 indexed nameHash,
         address indexed from,
-        address indexed to
+        address to
     );
     
     event ResolverSet(
@@ -72,7 +72,7 @@ contract NameRegistry is Initializable, OwnableUpgradeable, ReentrancyGuardUpgra
         uint256 _registrationPeriod,
         uint256 _gracePeriod
     ) public initializer {
-        __Ownable_init();
+        __Ownable_init(_msgSender());
         __ReentrancyGuard_init();
         
         registrationFee = _registrationFee;
